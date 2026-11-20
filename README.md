@@ -46,9 +46,10 @@ The video in full quality, and each step as its own short video: [videos](https:
 
 1. Place each camera so that it sees the whole field, the area where the hands will work. Turn on each camera's sound
    and turn off its image stabilisation: the app lines up the videos by their sound.
-2. Lay the ChArUco board pattern (a black-and-white square pattern, like a QR code; ask the FinePoint team for it) in
-   the middle of the work area, with a stopwatch beside it. Check that every camera sees the whole board and the
-   stopwatch. Then take the board away.
+2. Print the ChArUco board pattern (a black-and-white square pattern, like a QR code) from the last page of the
+   [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) at Actual size (100%); the line under it must measure
+   exactly 100 mm. Lay it in the middle of the work area, with a stopwatch beside it. Check that every camera sees the
+   whole board and the stopwatch. Then take the board away.
 3. Start recording on every camera.
 4. Start the stopwatch, and show it with the board to every camera for about 30 seconds: lay the board in the middle
    and hold the stopwatch next to it. Then take the board away.

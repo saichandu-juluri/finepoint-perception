@@ -60,6 +60,11 @@
   .chip { display: inline-block; margin-left: 3pt; padding: 0 5pt; border-radius: 5px; background: var(--accent-tint);
     border: 1px solid var(--accent-line); color: var(--accent-ink); font-family: var(--mono); font-weight: 700; }
   .cap { font-size: 9.5pt; color: var(--muted); margin: 2pt 0 0 -30pt; }
+  .board-page { text-align: center; }
+  .board-page h2, .board-page ol.steps { text-align: left; }
+  .board-page svg.board { display: block; margin: 2mm auto 0; }   /* drawn inline: an <img> box is rounded to whole pixels */
+  .checkline { display: block; margin: 4mm auto 0; }
+  .checklabel { font-size: 9.5pt; color: var(--text-2); margin: 1mm 0 0; }
   .tree { background: var(--surface-3); border: 1px solid var(--line); border-radius: 8px; padding: 8pt 12pt; margin: 6pt 0 4pt -30pt;
     font-family: var(--mono); font-size: 8.6pt; line-height: 1.6; white-space: pre; break-inside: avoid; }
 
@@ -116,6 +121,7 @@
       <li>If something goes wrong, and how to update</li>
       <li>For the FinePoint team: add a person</li>
       <li>Links to every help page</li>
+      <li>Appendix: the board to print</li>
     </ul>
   </div>
   <div class="foot"><span>Setup guide</span><span>November 2026</span></div>
@@ -127,7 +133,7 @@
   <h3>What you need</h3>
   <ul>
     <li><p><b>Two or more cameras</b> on stands.</p></li>
-    <li><p><b>The ChArUco board pattern</b>: a black-and-white square pattern, like a QR code. Ask the FinePoint team for it.</p></li>
+    <li><p><b>The ChArUco board pattern</b>: a black-and-white square pattern, like a QR code. Print it from the last page of this guide.</p></li>
     <li><p><b>A stopwatch</b>, for example the one on a phone.</p></li>
   </ul>
   <figure class="art">
@@ -172,8 +178,7 @@
     <li><b>At the end, do step 2 again.</b> Then stop recording on every camera.</li>
   </ol>
   <div class="note warn">
-    <p><b>If a camera may have to move during the session</b>, do not take the board away in step 2. Move it next to the work, where every camera still sees all of it, and leave it there until step 4.
-      If the board is on a screen, set the screen to stay on.</p>
+    <p><b>If a camera may have to move during the session</b>, do not take the board away in step 2. Move it next to the work, where every camera still sees all of it, and leave it there until step 4.</p>
   </div>
 </section>
 
@@ -452,6 +457,186 @@
     <tr><td>A web browser</td><td>The app opens in your browser. Safari is on every Mac, and Microsoft Edge on every Windows PC. <a href="https://support.apple.com/guide/safari/welcome/mac">Safari guide</a>. Chrome also works: <a href="https://support.google.com/chrome/answer/95346?co=GENIE.Platform%3DDesktop&amp;hl=en">Download Chrome</a></td></tr>
   </table>
   </div>
+</section>
+
+<section class="board-page">
+  <h2>Appendix: the board to print</h2>
+  <ol class="steps">
+    <li><b>Print this page at Actual size (100%), not Fit to page.</b></li>
+    <li><b>Measure the line under the board with a ruler. It must be exactly 100 mm (10 cm).</b> If it is not, print again at Actual size.</li>
+    <li><b>Keep the board flat</b>, for example taped to stiff card.</li>
+  </ol>
+  <svg class="board" width="120mm" height="160mm" viewBox="0 0 360 480" shape-rendering="crispEdges" role="img" aria-label="The ChArUco board: 5 by 7 squares of 20 mm, with a marker in each white square">
+<rect width="360" height="480" fill="#fff"/>
+<g fill="#000">
+<rect x="30" y="30" width="60" height="60"/>
+<rect x="30" y="150" width="60" height="60"/>
+<rect x="30" y="270" width="60" height="60"/>
+<rect x="30" y="390" width="60" height="60"/>
+<rect x="150" y="30" width="60" height="60"/>
+<rect x="150" y="150" width="60" height="60"/>
+<rect x="150" y="270" width="60" height="60"/>
+<rect x="150" y="390" width="60" height="60"/>
+<rect x="270" y="30" width="60" height="60"/>
+<rect x="270" y="150" width="60" height="60"/>
+<rect x="270" y="270" width="60" height="60"/>
+<rect x="270" y="390" width="60" height="60"/>
+<rect x="99" y="39" width="42" height="7"/>
+<rect x="99" y="74" width="42" height="7"/>
+<rect x="99" y="159" width="42" height="7"/>
+<rect x="99" y="194" width="42" height="7"/>
+<rect x="99" y="279" width="42" height="7"/>
+<rect x="99" y="314" width="42" height="7"/>
+<rect x="99" y="399" width="42" height="7"/>
+<rect x="99" y="434" width="42" height="7"/>
+<rect x="219" y="39" width="42" height="14"/>
+<rect x="219" y="74" width="42" height="7"/>
+<rect x="219" y="159" width="42" height="7"/>
+<rect x="219" y="194" width="42" height="7"/>
+<rect x="219" y="279" width="42" height="7"/>
+<rect x="219" y="314" width="42" height="7"/>
+<rect x="219" y="399" width="42" height="7"/>
+<rect x="219" y="434" width="42" height="7"/>
+<rect x="99" y="46" width="7" height="7"/>
+<rect x="99" y="173" width="7" height="21"/>
+<rect x="99" y="286" width="7" height="21"/>
+<rect x="99" y="427" width="7" height="7"/>
+<rect x="113" y="46" width="7" height="7"/>
+<rect x="134" y="46" width="7" height="21"/>
+<rect x="134" y="166" width="7" height="14"/>
+<rect x="134" y="187" width="7" height="7"/>
+<rect x="134" y="286" width="7" height="28"/>
+<rect x="134" y="420" width="7" height="7"/>
+<rect x="99" y="53" width="14" height="7"/>
+<rect x="99" y="166" width="14" height="7"/>
+<rect x="99" y="413" width="14" height="7"/>
+<rect x="120" y="53" width="7" height="7"/>
+<rect x="120" y="187" width="7" height="7"/>
+<rect x="219" y="53" width="7" height="21"/>
+<rect x="219" y="166" width="7" height="14"/>
+<rect x="219" y="187" width="7" height="7"/>
+<rect x="219" y="300" width="7" height="7"/>
+<rect x="254" y="53" width="7" height="14"/>
+<rect x="254" y="166" width="7" height="7"/>
+<rect x="254" y="286" width="7" height="14"/>
+<rect x="254" y="307" width="7" height="7"/>
+<rect x="254" y="427" width="7" height="7"/>
+<rect x="99" y="60" width="21" height="14"/>
+<rect x="99" y="406" width="21" height="7"/>
+<rect x="99" y="420" width="21" height="7"/>
+<rect x="233" y="60" width="14" height="7"/>
+<rect x="233" y="166" width="14" height="7"/>
+<rect x="127" y="67" width="14" height="7"/>
+<rect x="127" y="406" width="14" height="14"/>
+<rect x="127" y="427" width="14" height="7"/>
+<rect x="233" y="67" width="7" height="7"/>
+<rect x="233" y="300" width="7" height="7"/>
+<rect x="247" y="67" width="14" height="7"/>
+<rect x="247" y="173" width="14" height="21"/>
+<rect x="247" y="300" width="14" height="7"/>
+<rect x="247" y="413" width="14" height="14"/>
+<rect x="90" y="90" width="60" height="60"/>
+<rect x="90" y="210" width="60" height="60"/>
+<rect x="90" y="330" width="60" height="60"/>
+<rect x="210" y="90" width="60" height="60"/>
+<rect x="210" y="210" width="60" height="60"/>
+<rect x="210" y="330" width="60" height="60"/>
+<rect x="39" y="99" width="42" height="7"/>
+<rect x="39" y="134" width="42" height="7"/>
+<rect x="39" y="219" width="42" height="7"/>
+<rect x="39" y="254" width="42" height="7"/>
+<rect x="39" y="339" width="42" height="14"/>
+<rect x="39" y="374" width="42" height="7"/>
+<rect x="159" y="99" width="42" height="7"/>
+<rect x="159" y="134" width="42" height="7"/>
+<rect x="159" y="219" width="42" height="7"/>
+<rect x="159" y="254" width="42" height="7"/>
+<rect x="159" y="339" width="42" height="7"/>
+<rect x="159" y="360" width="42" height="7"/>
+<rect x="159" y="374" width="42" height="7"/>
+<rect x="279" y="99" width="42" height="7"/>
+<rect x="279" y="134" width="42" height="7"/>
+<rect x="279" y="219" width="42" height="7"/>
+<rect x="279" y="254" width="42" height="7"/>
+<rect x="279" y="339" width="42" height="7"/>
+<rect x="279" y="374" width="42" height="7"/>
+<rect x="39" y="106" width="21" height="21"/>
+<rect x="39" y="247" width="21" height="7"/>
+<rect x="74" y="106" width="7" height="14"/>
+<rect x="74" y="127" width="7" height="7"/>
+<rect x="74" y="240" width="7" height="7"/>
+<rect x="74" y="360" width="7" height="14"/>
+<rect x="159" y="106" width="7" height="14"/>
+<rect x="159" y="226" width="7" height="28"/>
+<rect x="159" y="353" width="7" height="7"/>
+<rect x="159" y="367" width="7" height="7"/>
+<rect x="173" y="106" width="14" height="14"/>
+<rect x="194" y="106" width="7" height="14"/>
+<rect x="194" y="226" width="7" height="7"/>
+<rect x="194" y="240" width="7" height="7"/>
+<rect x="194" y="367" width="7" height="7"/>
+<rect x="279" y="106" width="14" height="14"/>
+<rect x="279" y="240" width="14" height="14"/>
+<rect x="279" y="353" width="14" height="7"/>
+<rect x="300" y="106" width="7" height="7"/>
+<rect x="300" y="240" width="7" height="7"/>
+<rect x="314" y="106" width="7" height="7"/>
+<rect x="314" y="120" width="7" height="7"/>
+<rect x="314" y="233" width="7" height="14"/>
+<rect x="314" y="360" width="7" height="14"/>
+<rect x="300" y="113" width="21" height="7"/>
+<rect x="300" y="226" width="21" height="7"/>
+<rect x="300" y="353" width="21" height="7"/>
+<rect x="67" y="120" width="14" height="7"/>
+<rect x="67" y="247" width="14" height="7"/>
+<rect x="67" y="353" width="14" height="7"/>
+<rect x="159" y="120" width="14" height="14"/>
+<rect x="180" y="120" width="21" height="7"/>
+<rect x="279" y="120" width="7" height="14"/>
+<rect x="279" y="226" width="7" height="14"/>
+<rect x="279" y="360" width="7" height="7"/>
+<rect x="293" y="120" width="14" height="7"/>
+<rect x="39" y="127" width="7" height="7"/>
+<rect x="39" y="226" width="7" height="7"/>
+<rect x="39" y="240" width="7" height="7"/>
+<rect x="39" y="353" width="7" height="14"/>
+<rect x="60" y="127" width="7" height="7"/>
+<rect x="187" y="127" width="14" height="7"/>
+<rect x="187" y="233" width="14" height="7"/>
+<rect x="187" y="247" width="14" height="7"/>
+<rect x="187" y="346" width="14" height="14"/>
+<rect x="307" y="127" width="14" height="7"/>
+<rect x="307" y="247" width="14" height="7"/>
+<rect x="307" y="346" width="14" height="7"/>
+<rect x="113" y="173" width="14" height="7"/>
+<rect x="113" y="293" width="14" height="14"/>
+<rect x="120" y="180" width="21" height="7"/>
+<rect x="219" y="180" width="21" height="7"/>
+<rect x="60" y="226" width="21" height="14"/>
+<rect x="39" y="233" width="14" height="7"/>
+<rect x="39" y="367" width="14" height="7"/>
+<rect x="180" y="240" width="7" height="7"/>
+<rect x="173" y="247" width="7" height="7"/>
+<rect x="173" y="353" width="7" height="7"/>
+<rect x="219" y="286" width="28" height="14"/>
+<rect x="99" y="307" width="28" height="7"/>
+<rect x="219" y="307" width="14" height="7"/>
+<rect x="219" y="406" width="14" height="28"/>
+<rect x="159" y="346" width="21" height="7"/>
+<rect x="279" y="346" width="21" height="7"/>
+<rect x="53" y="360" width="7" height="7"/>
+<rect x="293" y="360" width="7" height="7"/>
+<rect x="279" y="367" width="28" height="7"/>
+<rect x="240" y="406" width="21" height="7"/>
+<rect x="240" y="427" width="7" height="7"/>
+</g>
+</svg>
+  <svg class="checkline" width="102mm" height="6mm" viewBox="-1 0 102 6" role="img" aria-label="A line exactly 100 mm long">
+    <line x1="0" y1="3" x2="100" y2="3" stroke="#000" stroke-width="0.35"/>
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="0.35"/>
+    <line x1="100" y1="0" x2="100" y2="6" stroke="#000" stroke-width="0.35"/>
+  </svg>
+  <p class="checklabel">100 mm (10 cm)</p>
 </section>
 
 </div>
