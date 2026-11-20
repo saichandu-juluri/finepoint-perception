@@ -53,6 +53,15 @@
   figure.small img { max-width: 70%; }
   figure.icon img { max-width: 1.6in; border-radius: 14px; }
   figcaption { font-size: 9.5pt; color: var(--muted); text-align: center; margin-top: 4pt; }
+  figure.art img { border: 0; border-radius: 0; max-width: 64%; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 8pt 0 4pt -30pt; }
+  .trio figure { margin: 0; }
+  .trio figcaption { color: var(--text-2); font-weight: 600; }
+  .chip { display: inline-block; margin-left: 3pt; padding: 0 5pt; border-radius: 5px; background: var(--accent-tint);
+    border: 1px solid var(--accent-line); color: var(--accent-ink); font-family: var(--mono); font-weight: 700; }
+  .cap { font-size: 9.5pt; color: var(--muted); margin: 2pt 0 0 -30pt; }
+  .tree { background: var(--surface-3); border: 1px solid var(--line); border-radius: 8px; padding: 8pt 12pt; margin: 6pt 0 4pt -30pt;
+    font-family: var(--mono); font-size: 8.6pt; line-height: 1.6; white-space: pre; break-inside: avoid; }
 
   .cmd { background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 10pt 12pt; margin: 6pt 0 10pt;
     font-family: var(--mono); font-size: 8.3pt; line-height: 1.6; white-space: pre-wrap; overflow-wrap: normal; }
@@ -92,13 +101,15 @@
       </svg>
     </div>
     <h1>FinePoint Perception</h1>
-    <div class="sub">Set up on your Mac or Windows PC</div>
+    <div class="sub">Set up the cameras and your Mac or Windows PC</div>
     <p class="what">The app sends a recording session from your computer to the cloud, and shows all its cameras side by side.</p>
   </div>
   <div>
     <p><b>In this guide</b></p>
     <ul>
-      <li>What you need before you start</li>
+      <li>Set up the cameras</li>
+      <li>Record a session, with a stopwatch and the board</li>
+      <li>What your computer needs before you install</li>
       <li>Install the app, then open it again later</li>
       <li>Set your password and sign in</li>
       <li>Upload a session</li>
@@ -111,7 +122,83 @@
 </div>
 
 <section style="break-before:auto">
-  <h2><span class="n">1</span>Before you start</h2>
+  <h2><span class="n">1</span>Set up the cameras</h2>
+  <p class="lead">Set up the cameras before each session.</p>
+  <h3>What you need</h3>
+  <ul>
+    <li><p><b>Two or more cameras</b>, each on its own tripod, each with a label such as Camera 1.</p></li>
+    <li><p><b>An iPad showing the board</b>: a black-and-white square pattern, like a QR code. Ask the FinePoint team for the board.</p></li>
+    <li><p><b>A phone with a stopwatch</b>. The Clock app on any phone has one.</p></li>
+  </ul>
+  <figure class="art">
+    <img src="images/16-camera-setup.svg" alt="Three cameras on tripods around a table, all aimed at the board and a phone stopwatch in the middle">
+    <figcaption>Each camera stands on the floor on its own tripod, and sees the whole board and the phone. Your room and your cameras will look different.</figcaption>
+  </figure>
+  <h3>Place the cameras</h3>
+  <ol class="steps">
+    <li><b>Stand each tripod on the floor around the table, not on the table.</b> Then a bump of the table does not move a camera.</li>
+    <li><b>Aim every camera at the place where the hands will work.</b> Keep the cameras at least half a metre (2 feet) apart, so each one sees the work from its own side.</li>
+    <li><b>Turn on each camera's sound, and turn off its image stabilisation.</b> The app lines up the videos by their sound.</li>
+    <li><b>Lay the board in the middle of the work area, with the phone beside it, and look at what each camera sees.</b> The whole board and the phone must be in every camera's picture. Move a camera until they are. Then take the board away.</li>
+  </ol>
+  <div class="note warn">
+    <p><b>Do not move the cameras after this.</b> Leave every camera and tripod where it is until you stop recording.
+      If a camera may have to move during the session, the board must stay in view: part 2 says how.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Record a session</h2>
+  <p class="lead">Show the stopwatch and the board to all cameras at the start, and again at the end. They let the videos be lined up afterwards.</p>
+  <ol class="steps">
+    <li><b>Start recording on every camera.</b></li>
+    <li><b>Start the stopwatch on the phone, and let it run until the end.</b></li>
+    <li><b>Lay the board in the middle of the work area, and hold the phone next to it, where every camera sees both, for about 30 seconds.</b> Keep the board still, and do not cover it with the phone. Then take the board away.
+      <div class="trio">
+        <figure>
+          <img src="images/13-camera-1.jpg" alt="Camera 1, from above: the board on the iPad, and the phone stopwatch reading 00:17.02">
+          <figcaption>Camera 1 <span class="chip">00:17.02</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/14-camera-2.jpg" alt="Camera 2, from the side: the board on the iPad, and the phone stopwatch reading 00:17.02">
+          <figcaption>Camera 2 <span class="chip">00:17.02</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/15-depth-camera.jpg" alt="The depth camera, from above: the board on the iPad, and the phone stopwatch reading 00:17.02 upside down">
+          <figcaption>Depth camera <span class="chip">00:17.02</span></figcaption>
+        </figure>
+      </div>
+      <p class="cap">One moment of an earlier session, seen by three cameras. Each has the whole board in its picture, and in each the stopwatch reads 00:17.02, even where it looks sideways or upside down. Your pictures will look different. You do not need the ruler.</p>
+    </li>
+    <li><b>Do the session as normal, and talk as you usually would.</b> Do not touch the cameras or the tripods. If a camera moves, do step 3 again.</li>
+    <li><b>At the end, do step 3 again.</b> Then stop recording on every camera.</li>
+  </ol>
+  <div class="note warn">
+    <p><b>If a camera may have to move during the session</b>, do not take the board away in step 3. Move it next to the work, where every camera still sees all of it, and leave it there until step 5.
+      Keep the iPad's screen on: open <b>Settings</b>, tap <b>Display &amp; Brightness</b>, then <b>Auto-Lock</b>, and choose <b>Never</b>.
+      (<a href="https://support.apple.com/guide/ipad/keep-the-ipad-display-on-longer-ipad11dbabaf/ipados">Keep the iPad display on longer</a>)</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Record a session <span style="font-weight:500;color:var(--muted);font-size:13pt">continued</span></h2>
+  <ol class="steps" style="counter-reset: s 5">
+    <li><b>Copy the videos to the computer.</b> Make one folder for the session. Inside it, make one folder per camera, named after its label, and put that camera's videos from this session in it, and nothing else. Part 8 makes a project from this folder.
+<div class="tree">Session 20 November
+    Camera 1         this session's videos from camera 1
+    Camera 2         this session's videos from camera 2
+    Depth camera     this session's recordings from the depth camera</div>
+    </li>
+  </ol>
+  <div class="note">
+    <p><b>Why the stopwatch and the board?</b></p>
+    <p>Each camera starts recording at a slightly different moment, so the videos have to be lined up afterwards. This is called syncing. The app syncs the videos by their sound. The stopwatch is the check: pictures where it shows the same time were taken at the same moment. If the app cannot line up a video, it can be lined up by hand with the stopwatch.</p>
+    <p>The board lets the FinePoint team work out where each camera stood. The app also uses it to line up a depth camera, which records no sound. So every camera must see the board at the same time, and only while every camera is recording.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Before you install</h2>
   <p class="lead">Check these things first. Each check takes a minute. The links open Apple's and Microsoft's own help pages.</p>
   <h3>On a Mac</h3>
   <table>
@@ -150,11 +237,11 @@
         <td>Two things: the <b>server address</b> (it starts with <span class="mono">https://</span>), and an <b>email with a set-password link</b>. Ask the FinePoint team if you have not got them.</td></tr>
   </table>
 
-  <p>You do not need to install anything else by hand: the installer adds what the app needs (part 10 lists it).</p>
+  <p>You do not need to install anything else by hand: the installer adds what the app needs (part 12 lists it).</p>
 </section>
 
 <section>
-  <h2><span class="n">2</span>Install the app</h2>
+  <h2><span class="n">4</span>Install the app</h2>
   <p class="lead">You do this once. It takes a few minutes.</p>
   <h3>On a Mac</h3>
   <ol class="steps">
@@ -176,7 +263,7 @@
 </section>
 
 <section>
-  <h2><span class="n">2</span>Install the app <span style="font-weight:500;color:var(--muted);font-size:13pt">continued</span></h2>
+  <h2><span class="n">4</span>Install the app <span style="font-weight:500;color:var(--muted);font-size:13pt">continued</span></h2>
   <h3>On a Windows PC</h3>
   <ol class="steps">
     <li><b>Open PowerShell.</b> Click <b>Start</b>, type <b>PowerShell</b>, and click <b>Windows PowerShell</b>.
@@ -195,7 +282,7 @@
 </section>
 
 <section>
-  <h2><span class="n">3</span>Open the app next time</h2>
+  <h2><span class="n">5</span>Open the app next time</h2>
   <p class="lead">You do not need Terminal or PowerShell again.</p>
   <ol class="steps">
     <li>On a Mac, click <b>FinePoint Perception</b> in Launchpad (called Apps on newer Macs), or in the <b>Applications</b> folder of your home folder.
@@ -221,7 +308,7 @@
 </section>
 
 <section>
-  <h2><span class="n">4</span>Set your password</h2>
+  <h2><span class="n">6</span>Set your password</h2>
   <p class="lead">The FinePoint team sends you an email with a set-password link.</p>
   <ol class="steps">
     <li>Open the link from the email. A page called <b>Set your password</b> opens.
@@ -235,8 +322,8 @@
   <div class="note"><p>The link works once, and for 72 hours. If it has run out, ask the FinePoint team for a new link.</p></div>
 
   <section class="keep">
-  <h2><span class="n">5</span>Sign in the first time</h2>
-  <p class="lead">You sign in on a session's page, under <b>Upload to the cloud</b>, after you make your first project in part 6. You do this once per computer.</p>
+  <h2><span class="n">7</span>Sign in the first time</h2>
+  <p class="lead">You sign in on a session's page, under <b>Upload to the cloud</b>, after you make your first project in part 8. You do this once per computer.</p>
   <ol class="steps">
     <li>Type the <b>server address</b> from the FinePoint team, your <b>email</b> and your <b>password</b>. Click <span class="ui">Sign in</span>.
       <figure class="wide">
@@ -253,11 +340,11 @@
 </section>
 
 <section>
-  <h2><span class="n">6</span>Upload a session</h2>
+  <h2><span class="n">8</span>Upload a session</h2>
   <h3>Make a project from the recording folder</h3>
   <ol class="steps">
     <li>On the Library page, click <span class="ui">New project</span>.</li>
-    <li>Go to the recording folder, the one with one folder per camera inside. Click a folder name to open it, or <span class="ui">Up</span> to go back.
+    <li>Go to the recording folder, the one with one folder per camera inside (part 2, step 6). Click a folder name to open it, or <span class="ui">Up</span> to go back.
       On Windows, click a drive, such as <span class="ui">E:</span> for a USB drive or a memory card, to open it.
       If the Mac asks whether the app may open a folder or a drive, click <b>Allow</b>.
       (<a href="https://support.apple.com/guide/mac-help/control-access-to-files-and-folders-on-mac-mchld5a35146/mac">Allow an app to open folders</a>)</li>
@@ -271,10 +358,10 @@
 </section>
 
 <section>
-  <h2><span class="n">6</span>Upload a session <span style="font-weight:500;color:var(--muted);font-size:13pt">continued</span></h2>
+  <h2><span class="n">8</span>Upload a session <span style="font-weight:500;color:var(--muted);font-size:13pt">continued</span></h2>
   <h3>Send it to the cloud</h3>
   <ol class="steps">
-    <li>On the session's page, sign in the first time only (see part 5). Then click <span class="ui">Upload</span>.</li>
+    <li>On the session's page, sign in the first time only (see part 7). Then click <span class="ui">Upload</span>.</li>
     <li>The bar shows how far the upload is and the time left.
       <figure class="mid up">
         <img src="images/05-uploading.png" alt="An upload under way at 30 percent with a Pause button">
@@ -292,7 +379,7 @@
 </section>
 
 <section class="keep">
-  <h2><span class="n">7</span>If something goes wrong</h2>
+  <h2><span class="n">9</span>If something goes wrong</h2>
   <ul>
     <li><p><b>The page asks you to sign in again.</b> Sign in again under <b>Upload to the cloud</b>. If you see <span class="ui">Sign out</span>, click it first.</p></li>
     <li><p><b>The server address changed.</b> Ask the FinePoint team for the new one. Click <span class="ui">Sign out</span>, then sign in again with the new address.</p></li>
@@ -301,7 +388,7 @@
   </ul>
 
   <section class="keep avoid">
-  <h2><span class="n">8</span>Update the app</h2>
+  <h2><span class="n">10</span>Update the app</h2>
   <p>When the FinePoint team says there is a new version, update the app as below. It works like the install, and then the app opens in your browser. An upload carries on.</p>
   <p><b>On a Mac</b>, open Terminal, paste this line and press Return.</p>
 <div class="cmd">git -C ~/finepoint-perception pull &amp;&amp; ~/finepoint-perception/install.command</div>
@@ -311,7 +398,7 @@
 </section>
 
 <section>
-  <h2><span class="n">9</span>For the FinePoint team</h2>
+  <h2><span class="n">11</span>For the FinePoint team</h2>
   <p class="lead">The admin page is the server address followed by <span class="mono">/admin</span>. Sign in there with your admin account's email and password.</p>
   <h3>Add a person</h3>
   <ol class="steps">
@@ -335,7 +422,7 @@
 </section>
 
 <section>
-  <h2><span class="n">10</span>Links</h2>
+  <h2><span class="n">12</span>Links</h2>
   <p class="lead">Every link in this guide, in one place.</p>
   <table class="long">
     <tr><th>Topic</th><th>Link</th></tr>
@@ -354,6 +441,7 @@
     <tr><td>pixi (the installer adds it)</td><td><a href="https://pixi.prefix.dev/latest/installation/">pixi installation</a><span class="url">pixi.prefix.dev/latest/installation/</span></td></tr>
     <tr><td>Safari (built in)</td><td><a href="https://support.apple.com/guide/safari/welcome/mac">Safari User Guide for Mac</a><span class="url">support.apple.com/guide/safari/welcome/mac</span></td></tr>
     <tr><td>Google Chrome (optional)</td><td><a href="https://support.google.com/chrome/answer/95346?co=GENIE.Platform%3DDesktop&amp;hl=en">Download and install Google Chrome</a><span class="url">support.google.com/chrome/answer/95346</span></td></tr>
+    <tr><td>Keep the iPad screen on</td><td><a href="https://support.apple.com/guide/ipad/keep-the-ipad-display-on-longer-ipad11dbabaf/ipados">Keep the iPad display on longer</a><span class="url">support.apple.com/guide/ipad/keep-the-ipad-display-on-longer-ipad11dbabaf/ipados</span></td></tr>
     <tr><td>Let an app open folders</td><td><a href="https://support.apple.com/guide/mac-help/control-access-to-files-and-folders-on-mac-mchld5a35146/mac">Control access to files and folders on Mac</a><span class="url">support.apple.com/guide/mac-help/control-access-to-files-and-folders-on-mac-mchld5a35146/mac</span></td></tr>
   </table>
 

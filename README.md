@@ -42,6 +42,23 @@ The video in full quality, and each step as its own short video: [videos](https:
    The first time takes a few minutes. Then the app opens in your browser.
 3. From then on, click **FinePoint Perception** in the Start menu or on the desktop. The app opens in your browser.
 
+## Record a session
+
+1. Stand each camera on its own tripod, on the floor around the table (not on the table), aimed at where the hands will
+   work. Turn on each camera's sound and turn off its image stabilisation: the app lines up the videos by their sound.
+2. Lay the board in the middle of the work area, with the phone beside it. The board is a black-and-white square pattern,
+   like a QR code, shown on an iPad; ask the FinePoint team for it. Check that every camera sees the whole board and the
+   phone. Then take the board away.
+3. Start recording on every camera. Start a stopwatch on a phone and let it run until the end. Lay the board in the
+   middle again and hold the phone next to it, where every camera sees both, for about 30 seconds. Then take the board
+   away.
+4. Do the session as normal. Do not move the cameras. If a camera moves, do step 3 again. If a camera may have to move,
+   leave the board where every camera sees it from step 3 until step 5 instead of taking it away.
+5. At the end, do step 3 again. Then stop recording on every camera.
+6. Copy this session's videos, and no others, into one folder for the session, with one folder per camera inside.
+
+The [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) shows these steps and the ones below with pictures.
+
 ## Upload a session
 
 1. Click **New project**.
