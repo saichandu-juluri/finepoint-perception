@@ -44,18 +44,18 @@ The video in full quality, and each step as its own short video: [videos](https:
 
 ## Record a session
 
-1. Stand each camera on its own tripod, on the floor around the table (not on the table), aimed at where the hands will
-   work. Turn on each camera's sound and turn off its image stabilisation: the app lines up the videos by their sound.
-2. Lay the board in the middle of the work area, with the phone beside it. The board is a black-and-white square pattern,
-   like a QR code, shown on an iPad; ask the FinePoint team for it. Check that every camera sees the whole board and the
-   phone. Then take the board away.
-3. Start recording on every camera. Start a stopwatch on a phone and let it run until the end. Lay the board in the
-   middle again and hold the phone next to it, where every camera sees both, for about 30 seconds. Then take the board
-   away.
-4. Do the session as normal. Do not move the cameras. If a camera moves, do step 3 again. If a camera may have to move,
-   leave the board where every camera sees it from step 3 until step 5 instead of taking it away.
-5. At the end, do step 3 again. Then stop recording on every camera.
-6. Copy this session's videos, and no others, into one folder for the session, with one folder per camera inside.
+1. Place each camera so that it sees the whole field, the area where the hands will work. Turn on each camera's sound
+   and turn off its image stabilisation: the app lines up the videos by their sound.
+2. Lay the ChArUco board pattern (a black-and-white square pattern, like a QR code; ask the FinePoint team for it) in
+   the middle of the work area, with a stopwatch beside it. Check that every camera sees the whole board and the
+   stopwatch. Then take the board away.
+3. Start recording on every camera.
+4. Start the stopwatch, and show it with the board to every camera for about 30 seconds: lay the board in the middle
+   and hold the stopwatch next to it. Then take the board away.
+5. Do the session as normal. Do not move the cameras. If a camera moves, do step 4 again. If a camera may have to move,
+   leave the board where every camera sees it from step 4 until step 6 instead of taking it away.
+6. At the end, do step 4 again. Then stop recording on every camera.
+7. Copy this session's videos, and no others, into one folder for the session, with one folder per camera inside.
 
 The [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) shows these steps and the ones below with pictures.
 
