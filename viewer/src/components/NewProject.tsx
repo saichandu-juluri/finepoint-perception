@@ -23,7 +23,10 @@ export function NewProject({ root, home }: { root: string; home: string }) {
   useEffect(() => {
     const ctl = new AbortController();
     const id = setTimeout(() => {
-      fetch(`/api/folders?path=${encodeURIComponent(typed)}`, { cache: "no-store", signal: ctl.signal }).then(r => r.json()).then((j: Browse) => {
+      fetch(`/api/folders?path=${encodeURIComponent(typed)}`, { cache: "no-store", signal: ctl.signal }).then(r => r.json()).then((x: Partial<Browse>) => {
+        // an error answer (such as ffprobe missing) shows as the folder's note instead of breaking the page
+        const j: Browse = Array.isArray(x?.cameras) ? x as Browse
+          : { path: typed, ok: false, error: x?.error ?? "This folder cannot be read.", parent: null, dirs: [], drives: [], cameras: [] };
         setB(j);
         setNums(Object.fromEntries(j.cameras.map(c => [c.folder, String(numberFromFolder(fileName(c.folder)) ?? "")])));
         setUse(Object.fromEntries(j.cameras.map(c => [c.folder, true])));
@@ -80,7 +83,7 @@ export function NewProject({ root, home }: { root: string; home: string }) {
         <>
           <section className="card box">
             <h2>2 The cameras</h2>
-            <p className="note">Each subfolder is one camera. Pick the number on the camera that made its videos; untick a folder that is no camera.</p>
+            <p className="note">Each folder is one camera. Pick the number on that camera. Untick a folder that holds no camera's videos.</p>
             <div className="np-cams" data-np-cams>
               {b.cameras.map(c => (
                 <div key={c.folder} className="np-cam" data-np-cam={c.name}>

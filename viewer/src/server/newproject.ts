@@ -120,6 +120,7 @@ export async function create(p: NewProject): Promise<{ id: string; toml: string 
   if (p.cameras.length < 2) throw new HttpError(400, "A session needs at least two cameras.");
   if (names.some(n => !NAME.test(n))) throw new HttpError(400, "Pick the number of every camera, from 1 to 9.");
   if (new Set(names).size !== names.length) throw new HttpError(400, "Two cameras have the same number. Each camera has its own number.");
+  if (new Set(p.cameras.map(c => c.folder)).size !== p.cameras.length) throw new HttpError(400, "Each camera folder can be used once.");
   if (await statOrNull(path.join(ROOTS[0], "project.toml")))
     throw new HttpError(409, `${ROOTS[0]} is a session itself, so a new project has no sessions folder to go in. Start the app with `
       + "CAMRIG_SESSIONS naming a folder that holds session folders first.");

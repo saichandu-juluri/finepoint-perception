@@ -204,8 +204,11 @@ async function localLane({ go, run, until, key, type, fillIn, shot, shown, text,
   const npBoard = { columns: 5, rows: 7, square_mm: 20, marker_mm: 14 }, both = (a, b) => [{ folder: path.join(CLIPS, "camA"), name: a }, { folder: path.join(CLIPS, "camB"), name: b }];
   const [twiceStatus, twiceText] = await request(A.port, "POST", "/api/new", { folder: CLIPS, name: "e2e twice", board: npBoard, cameras: both("cam1", "cam1") });
   const loose = await status(A.port, "POST", "/api/new", { folder: CLIPS, name: "e2e loose", board: npBoard, cameras: both("camA", "cam2") });
-  check(twiceStatus === 400 && /same number/.test(twiceText) && loose === 400 && !fs.existsSync(path.join(SESS, "e2e_twice")) && !fs.existsSync(path.join(SESS, "e2e_loose")),
-    "the server refuses a project with a number twice or a camera with no number, and writes nothing");
+  const sameFolder = await status(A.port, "POST", "/api/new", { folder: CLIPS, name: "e2e same", board: npBoard,
+    cameras: [{ folder: path.join(CLIPS, "camA"), name: "cam1" }, { folder: path.join(CLIPS, "camA"), name: "cam2" }] });
+  check(twiceStatus === 400 && /same number/.test(twiceText) && loose === 400 && sameFolder === 400
+    && !["e2e_twice", "e2e_loose", "e2e_same"].some(s => fs.existsSync(path.join(SESS, s))),
+    "the server refuses a project with a number twice, a camera with no number or one folder twice, and writes nothing");
   await pick("camB", "2");
   check(await until(() => !document.querySelector("[data-np-create]").disabled && !document.querySelector("[data-np-why]")), "with numbers 1 and 2 picked, Create can be clicked");
   await fillIn("[data-board=square_mm]", "25");

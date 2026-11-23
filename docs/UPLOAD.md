@@ -5,7 +5,7 @@ shapes below: change them here first, then in code.
 
 ## What the lab computer does
 
-1. New project: browse to the session folder, name the cameras, give the board.
+1. New project: browse to the recording folder, pick each camera's number (its name becomes cam1, cam2 ...), give the board.
 2. Start: two lanes run side by side.
    - Upload lane: `python -m camrig.upload <project.toml>` sends every file to S3 in pieces and can stop at any moment.
    - Sync lane: the steps `cameras`, `scan` and `clock` (`python -m camrig.run <project.toml>`).
@@ -35,7 +35,8 @@ labs/<lab>/sessions/<session>/
 
 - `<lab>`: lowercase letters, digits and `-`. It comes from the signed-in person's lab, never from the client.
 - `<session>`: the session folder's name, lowercase letters, digits, `_` and `-` (the project id).
-- `<camera>`, `<recording>`, `<file name>`: as on disk. Keys always use `/`.
+- `<camera>`: the camera's name in project.toml; New project writes cam and the picked number, cam1 to cam9.
+- `<recording>`, `<file name>`: as on disk. Keys always use `/`.
 - Content type: `.mov .mp4 .m4v` → `video/mp4`; `.json` → `application/json`; `.csv` → `text/csv`;
   `.toml` → `text/plain`; anything else (`.bag`) → `application/octet-stream`. It is a label stored with the object; no
   byte changes.

@@ -8,7 +8,7 @@ What the app reads and writes in a session folder. Change this page first when a
 my_session/
   project.toml        what the person says about the session (New project writes it, or they do)
   decisions.json      the clock step's own choices, with its evidence, and the person's overrides
-  lens/               optional: lens videos in lens/<camera>/, sent with the upload
+  lens/               optional: lens videos in lens/<camera>/, such as lens/cam1/, sent with the upload (another folder name is not sent)
   work/cameras/       what each camera recorded: cameras.json, and the depth camera's exports
   work/scan/          where the board is seen: board.csv
   work/clock/         all cameras on one clock: clock.json
@@ -59,7 +59,8 @@ existing = "/path/to/sync.json"      # optional: keep a clock made before, uncha
 ```
 
 - New project writes `name`, `[board]` (`squares`, `square_mm`, `marker_mm`) and one `[[camera]]` per camera folder
-  (`name`, `kind`, `folder`, and `files = "*.bag"` for the depth camera).
+  (`name`, `kind`, `folder`, and `files = "*.bag"` for the depth camera). Each camera's `name` is cam and the number the
+  person picked, cam1 to cam9; the reader takes any short label, so older projects keep theirs.
 - `[limits]` names with spaces need the quotes. Values must be numbers. The cameras and scan steps read no `[limits]`.
 - The clock step holds its limits in its settings, so a changed limit reruns it.
 - The reader also accepts `[board] thickness_mm`, `[positions]`, `[transcript]`, `[models]` and further `[limits]`
