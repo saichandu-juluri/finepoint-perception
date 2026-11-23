@@ -44,8 +44,9 @@ The video in full quality, and each step as its own short video: [videos](https:
 
 ## Record a session
 
-1. Place each camera so that it sees the whole field, the area where the hands will work. Turn on each camera's sound
-   and turn off its image stabilisation: the app lines up the videos by their sound.
+1. Place each camera so that it sees the whole field, the area where the hands will work. Put the cameras wherever
+   suits you, on the floor or on the table: what matters is what each one sees. Turn on each camera's sound and turn
+   off its image stabilisation: the app lines up the videos by their sound.
 2. Print the ChArUco board pattern (a black-and-white square pattern, like a QR code) from the last page of the
    [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) at Actual size (100%); the line under it must measure
    exactly 100 mm. Lay it in the middle of the work area, with a stopwatch beside it. Check that every camera sees the
