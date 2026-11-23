@@ -195,14 +195,26 @@ async function localLane({ go, run, until, key, type, fillIn, shot, shown, text,
   check(/2 files · 0:06/.test(await text("[data-np-cam=camA]")), `each card gives the file count and length: "${(await text("[data-np-cam=camA] .muted")).trim()}"`);
   await plain("New project");
   check(await noErrors(), "New project has no error");
-  await fillIn("[data-np-cam=camB] [data-np-name]", "cam2");
+  check(await run(() => document.querySelector("[data-np-create]").disabled && [...document.querySelectorAll("[data-np-number]")].every(s => s.value === ""))
+    && /Pick the number of every camera/.test(await text("[data-np-why]")), "folders camA and camB bring no number, so Create waits until each camera's number is picked");
+  const pick = (cam, n) => run((c, v) => { const s = document.querySelector(`[data-np-cam=${c}] [data-np-number]`); s.value = v; s.dispatchEvent(new Event("change", { bubbles: true })); }, cam, n);
+  await pick("camA", "1"); await pick("camB", "1");
+  check(await until(() => document.querySelector("[data-np-create]").disabled && document.querySelectorAll("[data-np-number].bad").length === 2
+    && /Number 1 is picked for two cameras/.test(document.querySelector("[data-np-why]")?.textContent ?? "")), "the same number for two cameras is refused, and both are marked");
+  const npBoard = { columns: 5, rows: 7, square_mm: 20, marker_mm: 14 }, both = (a, b) => [{ folder: path.join(CLIPS, "camA"), name: a }, { folder: path.join(CLIPS, "camB"), name: b }];
+  const [twiceStatus, twiceText] = await request(A.port, "POST", "/api/new", { folder: CLIPS, name: "e2e twice", board: npBoard, cameras: both("cam1", "cam1") });
+  const loose = await status(A.port, "POST", "/api/new", { folder: CLIPS, name: "e2e loose", board: npBoard, cameras: both("camA", "cam2") });
+  check(twiceStatus === 400 && /same number/.test(twiceText) && loose === 400 && !fs.existsSync(path.join(SESS, "e2e_twice")) && !fs.existsSync(path.join(SESS, "e2e_loose")),
+    "the server refuses a project with a number twice or a camera with no number, and writes nothing");
+  await pick("camB", "2");
+  check(await until(() => !document.querySelector("[data-np-create]").disabled && !document.querySelector("[data-np-why]")), "with numbers 1 and 2 picked, Create can be clicked");
   await fillIn("[data-board=square_mm]", "25");
   await shot("new-project");
   await run(() => document.querySelector("[data-np-create]").click());
   check(await until(() => location.pathname === "/jobs/e2e_clips" && !!document.querySelector("[data-screen=overview] [data-run][data-ready]")), "Create the project writes it and opens its overview");
   const toml = path.join(SESS, "e2e_clips", "project.toml"), tomlText = fs.existsSync(toml) ? fs.readFileSync(toml, "utf8") : "";
-  check(/name = "camA"/.test(tomlText) && /name = "cam2"/.test(tomlText) && /square_mm = 25/.test(tomlText) && tomlText.includes(JSON.stringify(path.join(CLIPS, "camB"))),
-    "project.toml holds the confirmed names, the board and the camera folders");
+  check(/name = "cam1"/.test(tomlText) && /name = "cam2"/.test(tomlText) && /square_mm = 25/.test(tomlText) && tomlText.includes(JSON.stringify(path.join(CLIPS, "camB"))),
+    "project.toml holds the picked numbers as cam1 and cam2, the board and the camera folders");
 
   console.log("The overview and Run");
   const rows = () => run(() => [...document.querySelectorAll("[data-steps] tr[data-step]")].map(r => [r.dataset.step, r.dataset.stepStatus]));
@@ -253,20 +265,20 @@ async function localLane({ go, run, until, key, type, fillIn, shot, shown, text,
   check(await raw(`/api/media/e2e_clips/${enc(toml)}`, { "Sec-Fetch-Site": "cross-site", "Sec-Fetch-Dest": "script" }) === 403, "a page on another site cannot read the session's files");
   const evil = { Origin: "http://evil.example" };
   check(await status(A.port, "POST", "/api/manual", { session: "e2e_clips", moves: { "cam2/part01": 1 } }, evil) === 403 && await status(A.port, "POST", "/api/run", { session: "e2e_clips" }, evil) === 403
-    && await status(A.port, "POST", "/api/new", {}, { Origin: "null" }) === 403 && await status(A.port, "PUT", "/api/transcript", { video: "e2e_clips/camA/part01", cues: [], baseMtimeMs: null }, evil) === 403,
+    && await status(A.port, "POST", "/api/new", {}, { Origin: "null" }) === 403 && await status(A.port, "PUT", "/api/transcript", { video: "e2e_clips/cam1/part01", cues: [], baseMtimeMs: null }, evil) === 403,
     "a page on another site cannot save a hand move, start a run, make a project or save a transcript (403)");
   const gone = await Promise.all(["/jobs/e2e_clips/positions", "/jobs/e2e_clips/hands", "/jobs/e2e_clips/analysis"].map(p => raw(p)));
-  const transcribe = await status(A.port, "POST", "/api/transcribe", { video: "e2e_clips/camA/part01", fromMs: 0, toMs: 2000 });
+  const transcribe = await status(A.port, "POST", "/api/transcribe", { video: "e2e_clips/cam1/part01", fromMs: 0, toMs: 2000 });
   check(gone.every(s => s === 404) && [404, 405].includes(transcribe), `the positions, hands and analysis pages and the AI transcription are gone (${gone.join(", ")}; ${transcribe})`);
   check(await at("/jobs/nope", () => !!document.querySelector("[data-screen=not-found]")), "an unknown session gives the not-found page");
   await plain("the not-found page");
 
   console.log("The single view and its transcript");
-  const SRT = path.join(SESS, "e2e_clips", "transcripts", "camA", "camA_clip1.srt");
+  const SRT = path.join(SESS, "e2e_clips", "transcripts", "cam1", "camA_clip1.srt");
   fs.mkdirSync(path.dirname(SRT), { recursive: true });
   fs.writeFileSync(SRT, "1\n00:00:00,200 --> 00:00:00,900\nThe first cue\n\n2\n00:00:01,000 --> 00:00:01,800\nThe second cue\n\n3\n00:00:02,000 --> 00:00:02,800\nThe third cue\n\n");
-  check(await at("/jobs/e2e_clips/watch/camA/part01?t=1", () => !!document.querySelector("[data-screen=single][data-ready]") && document.querySelector("[data-main-video]")?.readyState >= 1),
-    "the single view of camA part01 opens and its video loads");
+  check(await at("/jobs/e2e_clips/watch/cam1/part01?t=1", () => !!document.querySelector("[data-screen=single][data-ready]") && document.querySelector("[data-main-video]")?.readyState >= 1),
+    "the single view of cam1 part01 opens and its video loads");
   check(await until(() => document.querySelectorAll(".cue-list [role=listitem]").length === 3), "the editor shows the three cues of the person's transcript");
   check(!(await shown("[data-transcribe], [data-ai-all], .selbar")) && !/AI range|with AI/.test(await run(() => document.body.innerText)), "there is no AI transcription");
   check(await noErrors(), "the single view has no error");
@@ -280,7 +292,7 @@ async function localLane({ go, run, until, key, type, fillIn, shot, shown, text,
   check(await until(() => document.querySelector(".status")?.dataset.state === "saved"), `${WIN ? "Ctrl" : "Cmd"}+S saves`);
   const saved = parseSrt(fs.readFileSync(SRT, "utf8")).cues, history = path.join(path.dirname(SRT), ".transcript_history");
   check(saved.length === 3 && saved[1].text === "The second cue, edited (checked)" && fs.existsSync(SRT.replace(/\.srt$/, ".txt")) && fs.readdirSync(history).length >= 2,
-    "it lands in the session's transcripts/camA/ with its .txt, and the version it replaced is kept in .transcript_history");
+    "it lands in the session's transcripts/cam1/ with its .txt, and the version it replaced is kept in .transcript_history");
   await shot("single");
   check(await at("/jobs/e2e_clips/watch/cam2/part01", () => !!document.querySelector("[data-screen=single][data-ready] [data-empty]")) && /records no sound/.test(await text("[data-empty]")),
     "a silent video opens with an empty transcript that says the camera records no sound");

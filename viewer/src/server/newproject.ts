@@ -1,6 +1,6 @@
 // New project: a folder on this computer with one subfolder per camera becomes a session. The folder is browsed here on
 // the server (the browser cannot see the disk). A subfolder with .bag recordings is the depth camera, one with videos an
-// action camera. The project file holds the names and board the person confirmed, goes to
+// action camera. The project file holds the camera numbers (as cam1, cam2 ...) and the board the person picked, goes to
 // <first sessions folder>/<name>/project.toml (never among the recordings), and is checked by camrig's own reader
 // before the page says it is written.
 import { execFile } from "node:child_process";
@@ -8,6 +8,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { NAME } from "../lib/cameraNumber";
 import { projects, PY, PY_UTF8, REPO, ROOTS } from "./camrig";
 import { HttpError, statOrNull } from "./data";
 
@@ -99,7 +100,7 @@ function text(p: NewProject, kinds: Map<string, string>): string {
   let s = `name = ${q(p.name)}\n\n# The board shown to the cameras, as the person who made this project measured it.\n[board]\n`
     + `squares = [${b.columns}, ${b.rows}]                     # columns, rows of squares\nsquare_mm = ${b.square_mm}                     # one square's side\nmarker_mm = ${b.marker_mm}                     # one marker's side\n`;
   for (const c of p.cameras) {
-    s += `\n[[camera]]\nname = ${q(c.name)}                       # the label on the camera body\nkind = ${q(kinds.get(c.folder)!)}\nfolder = ${q(c.folder)}\n`;
+    s += `\n[[camera]]\nname = ${q(c.name)}                       # cam and the number on the camera body\nkind = ${q(kinds.get(c.folder)!)}\nfolder = ${q(c.folder)}\n`;
     if (kinds.get(c.folder) === "depth") s += 'files = "*.bag"\n';
   }
   return s;
@@ -117,8 +118,8 @@ export async function create(p: NewProject): Promise<{ id: string; toml: string 
   const names = (p.cameras ?? []).map(c => String(c?.name ?? "").trim());
   if (!p.cameras?.length || p.cameras.some(c => !kinds.has(c?.folder))) throw new HttpError(400, "Choose cameras from the subfolders of this folder.");
   if (p.cameras.length < 2) throw new HttpError(400, "A session needs at least two cameras.");
-  if (names.some(n => !/^[A-Za-z0-9_-]+$/.test(n))) throw new HttpError(400, "Camera names are short labels of letters, digits, - and _, such as cam1.");
-  if (new Set(names).size !== names.length) throw new HttpError(400, "Two cameras have the same name.");
+  if (names.some(n => !NAME.test(n))) throw new HttpError(400, "Pick the number of every camera, from 1 to 9.");
+  if (new Set(names).size !== names.length) throw new HttpError(400, "Two cameras have the same number. Each camera has its own number.");
   if (await statOrNull(path.join(ROOTS[0], "project.toml")))
     throw new HttpError(409, `${ROOTS[0]} is a session itself, so a new project has no sessions folder to go in. Start the app with `
       + "CAMRIG_SESSIONS naming a folder that holds session folders first.");

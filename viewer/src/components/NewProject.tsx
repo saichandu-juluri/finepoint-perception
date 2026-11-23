@@ -1,8 +1,9 @@
 "use client";
 // New project: the folder path, checked by the server as it is typed, a browser of its subfolders, one card per camera
-// subfolder (a picture, its files and length) where the person confirms the names, the board, and Create.
+// subfolder (a picture, its files and length) where the person picks the number on each camera, the board, and Create.
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { NUMBERS, numberFromFolder } from "@/lib/cameraNumber";
 import { fileName, fmtBytes, pathParts, plural, windowsPath } from "@/lib/format";
 import { fmtClock } from "@/lib/srt";
 import type { Browse } from "@/server/newproject";
@@ -11,7 +12,7 @@ import { Icon } from "./Icon";
 export function NewProject({ root, home }: { root: string; home: string }) {
   const [typed, setTyped] = useState(home);
   const [b, setB] = useState<Browse | null>(null);
-  const [names, setNames] = useState<Record<string, string>>({});
+  const [nums, setNums] = useState<Record<string, string>>({});
   const [use, setUse] = useState<Record<string, boolean>>({});
   const [name, setName] = useState("");
   const [board, setBoard] = useState({ columns: 5, rows: 7, square_mm: 20, marker_mm: 14 });
@@ -24,7 +25,7 @@ export function NewProject({ root, home }: { root: string; home: string }) {
     const id = setTimeout(() => {
       fetch(`/api/folders?path=${encodeURIComponent(typed)}`, { cache: "no-store", signal: ctl.signal }).then(r => r.json()).then((j: Browse) => {
         setB(j);
-        setNames(Object.fromEntries(j.cameras.map(c => [c.folder, c.name])));
+        setNums(Object.fromEntries(j.cameras.map(c => [c.folder, String(numberFromFolder(fileName(c.folder)) ?? "")])));
         setUse(Object.fromEntries(j.cameras.map(c => [c.folder, true])));
         setName(pathParts(j.path).pop() ?? "");
       }).catch(() => {});
@@ -33,10 +34,14 @@ export function NewProject({ root, home }: { root: string; home: string }) {
   }, [typed]);
 
   const chosen = b?.cameras.filter(c => use[c.folder]) ?? [];
+  // Every ticked folder needs its camera's number, and no number twice: the number is the camera's name (cam1, cam2 ...).
+  const twice = NUMBERS.map(String).filter(n => chosen.filter(c => nums[c.folder] === n).length > 1);
+  const why = chosen.some(c => !nums[c.folder]) ? "Pick the number of every camera above."
+    : twice.length ? `Number ${twice[0]} is picked for two cameras. Each camera has its own number.` : null;
   const create = async () => {
     setErr(null); setBusy(true);
     const r = await fetch("/api/new", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ folder: b!.path, name, board, cameras: chosen.map(c => ({ folder: c.folder, name: names[c.folder] })) }) }).catch(() => null);
+      body: JSON.stringify({ folder: b!.path, name, board, cameras: chosen.map(c => ({ folder: c.folder, name: `cam${nums[c.folder]}` })) }) }).catch(() => null);
     const j = await r?.json().catch(() => null);
     setBusy(false);
     if (!r?.ok) { setErr(j?.error ?? "The server did not answer."); return; }
@@ -75,7 +80,7 @@ export function NewProject({ root, home }: { root: string; home: string }) {
         <>
           <section className="card box">
             <h2>2 The cameras</h2>
-            <p className="note">Each subfolder is one camera. Name it after the label on the camera body; untick a folder that is no camera.</p>
+            <p className="note">Each subfolder is one camera. Pick the number on the camera that made its videos; untick a folder that is no camera.</p>
             <div className="np-cams" data-np-cams>
               {b.cameras.map(c => (
                 <div key={c.folder} className="np-cam" data-np-cam={c.name}>
@@ -83,7 +88,12 @@ export function NewProject({ root, home }: { root: string; home: string }) {
                     : <div className="np-noimg">Depth camera recording (.bag): its picture shows once the cameras step has exported it.</div>}
                   <label><span><input type="checkbox" checked={!!use[c.folder]} onChange={e => setUse(u => ({ ...u, [c.folder]: e.target.checked }))} /> Use <span className="mono">{fileName(c.folder)}</span></span></label>
                   <span className="muted" style={{ fontSize: 13.5 }}>{c.kind === "depth" ? "Depth camera" : "Action camera"} · {plural(c.files, c.kind === "depth" ? "recording" : "file")}{c.seconds != null ? ` · ${fmtClock(c.seconds, 0)}` : ""} · {fmtBytes(c.bytes)}</span>
-                  <label>Name<input type="text" value={names[c.folder] ?? ""} onChange={e => setNames(n => ({ ...n, [c.folder]: e.target.value }))} data-np-name /></label>
+                  <label>Camera number
+                    <select className={`select${use[c.folder] && twice.includes(nums[c.folder]) ? " bad" : ""}`} value={nums[c.folder] ?? ""}
+                      onChange={e => setNums(n => ({ ...n, [c.folder]: e.target.value }))} data-np-number>
+                      <option value="">Pick…</option>
+                      {NUMBERS.map(n => <option key={n} value={n}>{n}</option>)}
+                    </select></label>
                 </div>
               ))}
             </div>
@@ -97,8 +107,9 @@ export function NewProject({ root, home }: { root: string; home: string }) {
             <h2>4 The session</h2>
             <div className="np-board">
               <label>Session name<input type="text" value={name} onChange={e => setName(e.target.value)} style={{ width: 320 }} data-np-session /></label>
-              <button type="button" className="btn primary lg" onClick={create} disabled={busy || chosen.length < 2 || !name.trim()} data-np-create><Icon name="check" />Create the project</button>
+              <button type="button" className="btn primary lg" onClick={create} disabled={busy || chosen.length < 2 || !name.trim() || !!why} data-np-create><Icon name="check" />Create the project</button>
             </div>
+            {why && <p className="note bad-note" data-np-why>{why}</p>}
             <p className="note">The project file goes to <span className="mono">{[root, name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, ""), "project.toml"].join(windowsPath(root) ? "\\" : "/")}</span>. Create opens the session.</p>
             {err && <p className="note bad-note" data-np-error>{err}</p>}
           </section>

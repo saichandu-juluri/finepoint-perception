@@ -595,6 +595,7 @@ dialog.keys::backdrop { background: rgba(15, 23, 42, .32); }
 .np-cam .np-noimg { display: grid; place-items: center; color: #CBD5E1; font-size: 13.5px; padding: 8px; text-align: center; }
 .np-board { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 .np-board label, .np-cam label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: var(--text-2); }
+.np-cam .select.bad { border-color: var(--danger-ink); }
 .np-board input { width: 110px; }
 .sc-ev, .g-ev { background: var(--warn-bg); color: var(--warn-ink); padding: 0 6px; }
 .sc-ev:hover, .g-ev:hover { box-shadow: inset 0 0 0 1px var(--warn-dot); }

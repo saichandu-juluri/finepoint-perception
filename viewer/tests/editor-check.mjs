@@ -1,6 +1,7 @@
-// The transcript editor's state machine without a browser:  node tests/editor-check.mjs
+// The transcript editor's state machine without a browser, and New project's camera numbers:  node tests/editor-check.mjs
 import { changeCount, cleanText, init, overlapMs, problem, reducer, sameAsSaved, splitText } from "../src/components/single/transcript.ts";
 import { normalizeCues } from "../src/lib/srt.ts";
+import { NAME, numberFromFolder } from "../src/lib/cameraNumber.ts";
 
 let failed = 0;
 const check = (ok, what) => { console.log(`  ${ok ? "ok  " : "FAIL"}  ${what}`); if (!ok) failed++; };
@@ -67,6 +68,14 @@ check(savedTrailing.status === "saved" && savedTrailing.cues[0].text === "one tw
 const unsorted = init([{ startMs: 5000, endMs: 9000, text: "later end" }, { startMs: 5000, endMs: 6000, text: "earlier end" }], 1, true);
 check(unsorted.cues[0].text === "earlier end" && unsorted.cues[0].id === 1, "a file with cues out of order is sorted before ids are given");
 check(run(typed, { type: "rebase", mtimeMs: 555, exists: true }).baseMtimeMs === 555 && changeCount(run(typed, { type: "rebase", mtimeMs: 555, exists: true })) === 1, "a rewrite with the same words only moves the base time; edits stay");
+
+// New project: a folder named after its camera's number gives it; any other name leaves the number to pick.
+check(["1", "cam1", "Cam 2", "camera_3", "Camera-4", "CAMERA 5", " camera 6 "].map(numberFromFolder).join() === "1,1,2,3,4,5,6",
+  "a camera folder named after its number (Camera 1, camera_1, cam1, 1) comes with that number picked");
+check(["camA", "act1 oct 2nd 2026", "Camera 12", "camera_0", "100MEDIA", "DCIM", "cam 1 top", ""].every(n => numberFromFolder(n) === null),
+  "any other folder name leaves the number to pick (no guess from a date, a 0, two digits or extra words)");
+check(NAME.test("cam1") && NAME.test("cam9") && !["cam0", "cam10", "camA", "Cam1", "cam1 ", "1"].some(n => NAME.test(n)),
+  "a camera's name is cam and its number, 1 to 9");
 
 console.log(failed ? `FAIL (${failed})` : "PASS");
 process.exit(failed ? 1 : 0);

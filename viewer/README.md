@@ -52,8 +52,8 @@ gets 403. Pages and requests answer only to this computer's own address.
 ## Pages
 
 - `/` the library: every session with its steps' statuses and its upload, and New project.
-- `/new` New project: choose the folder that holds one subfolder per camera (Up goes one folder up), check the camera
-  names and the board, then Create the project. The project file goes into the first sessions folder; the recordings
+- `/new` New project: choose the folder that holds one subfolder per camera (Up goes one folder up), pick each camera's
+  number and check the board, then Create the project. The project file goes into the first sessions folder; the recordings
   stay where they are and are only read.
 - `/jobs/<session>` the session's overview:
   - Steps: Run runs `python -m camrig.run <project.toml>` in the core environment, as a job of the server. It lines up

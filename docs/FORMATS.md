@@ -38,7 +38,7 @@ marker_mm = 14.0
 dictionary = "DICT_4X4_50"           # optional
 
 [[camera]]
-name = "cam1"                        # the label on the camera body
+name = "cam1"                        # cam and the number on the camera body
 kind = "action"                      # action, depth or phone
 folder = "/path/to/videos/cam1"
 files = "*.MOV"                      # optional pattern inside the folder (default: every video, or every .bag for depth)

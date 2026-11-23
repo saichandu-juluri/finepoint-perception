@@ -70,7 +70,8 @@ The [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) shows these s
 2. Go to the recording folder, the one with one folder per camera inside. Click a folder name to open it, or **Up** to
    go back. On Windows, click a drive, such as **E:** for a USB drive or a memory card, to open it. If the Mac asks
    whether the app may open a folder or a drive, click **Allow**.
-3. Check the camera names. Leave the board numbers as they are.
+3. Under each camera's picture, pick its camera number: the number on that camera (a folder named after its number,
+   such as Camera 1, comes with it picked). Leave the board numbers as they are.
 4. Type a session name and click **Create the project**. The session's page opens.
 5. The first time only: under **Upload to the cloud**, type the server address, your email and your password, and click
    **Sign in**.
