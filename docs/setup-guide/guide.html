@@ -65,6 +65,9 @@
   .board-page svg.board { display: block; margin: 2mm auto 0; }   /* drawn inline: an <img> box is rounded to whole pixels */
   .checkline { display: block; margin: 4mm auto 0; }
   .checklabel { font-size: 9.5pt; color: var(--text-2); margin: 1mm 0 0; }
+  .side { display: flex; gap: 12pt; align-items: center; margin: 6pt 0 2pt; break-inside: avoid; }
+  .side img { width: 2.8in; border: 1px solid var(--line-strong); border-radius: 8px; }
+  .side p { margin: 0; font-size: 9.5pt; color: var(--muted); }
   .tree { background: var(--surface-3); border: 1px solid var(--line); border-radius: 8px; padding: 8pt 12pt; margin: 6pt 0 4pt -30pt;
     font-family: var(--mono); font-size: 8.6pt; line-height: 1.6; white-space: pre; break-inside: avoid; }
 
@@ -143,7 +146,19 @@
   <h3>Place the cameras</h3>
   <ol class="steps">
     <li><b>Place each camera so that it sees the whole field</b>, the area where the hands will work. Put the cameras wherever suits you, on the floor or on the table: what matters is what each one sees.</li>
-    <li><b>Turn on each camera's sound, and turn off its image stabilisation.</b> The app lines up the videos by their sound.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">1</span>Set up the cameras <span style="font-weight:500;color:var(--muted);font-size:13pt">continued</span></h2>
+  <ol class="steps" style="counter-reset: s 1">
+    <li><b>Set each action camera to 1080p at 60 frames a second, with its sound on and image stabilisation off.</b>
+      On the AKASO EK7000, open the camera's settings and choose <b>Resolution: 1080P 60fps</b>, <b>Image Stabilization: Off</b> and <b>Microphone: On</b>.
+      The app lines up the videos by their sound.
+      <div class="side">
+        <img src="images/18-ek7000-screen.jpg" alt="The back of an AKASO EK7000: the screen shows 1080P 60 at the top left and a microphone at the top right">
+        <p>Then the screen shows <b>1080P 60</b> at the top left, and a microphone at the top right.</p>
+      </div></li>
     <li><b>Lay the board in the middle of the work area, with the stopwatch beside it, and look at what each camera sees.</b> The whole board and the stopwatch must be in every camera's picture. Move a camera until they are. Then take the board away.</li>
   </ol>
   <div class="note warn">
