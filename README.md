@@ -44,11 +44,11 @@ The video in full quality, and each step as its own short video: [videos](https:
 
 ## Record a session
 
-1. Put a number on each camera, the depth camera too (1, 2, 3 and so on): it is the camera's name. Place each camera so
-   that it sees the whole field, the area where the hands will work. Put the cameras wherever suits you, on the floor or
-   on the table: what matters is what each one sees. Set each action camera to 1080p at 60 fps, with its sound on and
-   image stabilisation off (on the AKASO EK7000: Resolution 1080P 60fps, Image Stabilization Off, Microphone On); the
-   app lines up the videos by their sound.
+1. Put a number on each camera, also the depth camera if you have one (1, 2, 3 and so on): it is the camera's name.
+   Place each camera so that it sees the whole field, the area where the hands will work. Put the cameras wherever suits
+   you, on the floor or on the table: what matters is what each one sees. Set each action camera to 1080p at 60 fps,
+   with its sound on and image stabilisation off (on the AKASO EK7000: Resolution 1080P 60fps, Image Stabilization Off,
+   Microphone On); the app lines up the videos by their sound.
 2. Print the ChArUco board pattern (a black-and-white square pattern, like a QR code) from the last page of the
    [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) at Actual size (100%); the line under it must measure
    exactly 100 mm. Lay it in the middle of the work area, with a stopwatch beside it. Check that every camera sees the
