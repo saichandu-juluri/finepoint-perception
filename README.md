@@ -44,10 +44,11 @@ The video in full quality, and each step as its own short video: [videos](https:
 
 ## Record a session
 
-1. Place each camera so that it sees the whole field, the area where the hands will work. Put the cameras wherever
-   suits you, on the floor or on the table: what matters is what each one sees. Set each action camera to 1080p at 60 fps, with its
-   sound on and image stabilisation off (on the AKASO EK7000: Resolution 1080P 60fps, Image Stabilization Off,
-   Microphone On); the app lines up the videos by their sound.
+1. Put a number on each camera (1, 2, 3 and so on): it is the camera's name. Place each camera so that it sees the
+   whole field, the area where the hands will work. Put the cameras wherever suits you, on the floor or on the table:
+   what matters is what each one sees. Set each action camera to 1080p at 60 fps, with its sound on and image
+   stabilisation off (on the AKASO EK7000: Resolution 1080P 60fps, Image Stabilization Off, Microphone On); the app
+   lines up the videos by their sound.
 2. Print the ChArUco board pattern (a black-and-white square pattern, like a QR code) from the last page of the
    [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) at Actual size (100%); the line under it must measure
    exactly 100 mm. Lay it in the middle of the work area, with a stopwatch beside it. Check that every camera sees the
@@ -58,7 +59,8 @@ The video in full quality, and each step as its own short video: [videos](https:
 5. Do the session as normal. Do not move the cameras. If a camera moves, do step 4 again. If a camera may have to move,
    leave the board where every camera sees it from step 4 until step 6 instead of taking it away.
 6. At the end, do step 4 again. Then stop recording on every camera.
-7. Copy this session's videos, and no others, into one folder for the session, with one folder per camera inside.
+7. Copy this session's videos, and no others, into one folder for the session, with one folder per camera inside,
+   named after the camera's number.
 
 The [setup guide (PDF)](docs/FinePoint-Perception-Setup-Guide.pdf) shows these steps and the ones below with pictures.
 
